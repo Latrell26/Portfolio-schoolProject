@@ -24,7 +24,11 @@
     { src: img.gitlogo, name: "Git" },
   ];
 </script>
-
+<div class="grid-background">
+  {#each Array(10000) as _, i}
+    <div></div>
+  {/each}
+</div>
 <main class="max-w-330 mx-auto pt-2 px-4 lg:px-10 duration-300">
   <NavBar />
   <section

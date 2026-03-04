@@ -1,57 +1,99 @@
     <script>
-    import * as img from "../imagedata.js";
+    import emailjs from "@emailjs/browser";
+
+    emailjs.init("i3whXARXM6KxhqB3a");
+
+    let name = "";
+    let email = "";
+    let message = "";
+    let toast = "";
+    let showToast = false;
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+        const result = await emailjs.send(
+            "service_16qgvuk",
+            "template_7gf2z88",
+            { from_name: name, from_email: email, message },
+            "i3whXARXM6KxhqB3a"
+        );
+        console.log(result);
+
+        toast = "Email sent successfully!";
+        showToast = true;
+
+        setTimeout(() => (showToast = false), 3000);
+
+        name = email = message = ""; 
+        } catch (error) {
+        console.error(error);
+        toast = "Failed to send email. Try again.";
+        showToast = true;
+        setTimeout(() => (showToast = false), 3000);
+        }
+    };
     </script>
 
     <footer class="" >
+    
     <div class=" mx-auto">
+    {#if showToast}
+  <div
+    class="fixed bottom-4 left-4 bg-[#32CD56] text-light px-6 py-3 rounded shadow-lg animate-fade-in"
+  >
+    {toast}
+  </div>
+{/if}
 
         <div class="max-w-2xl">
 
         <h2 class="mb-4 xl:mb-8">Let's work together</h2>
 
-        <form class="mt-6 space-y-8">
-            <div>
-            <p class="">Name</p>
+        <form class="mt-6 space-y-8" on:submit={handleSubmit}>
+        <div>
+            <p>Name</p>
             <input
-                type="text"
-                required
-                placeholder="Yourname"
-                class="w-full px-0 py-2 bg-transparent border-b-2 
-                    focus:outline-none 
-                    placeholder-medyolight"
+            type="text"
+            required
+            placeholder="Yourname"
+            bind:value={name}
+            class="w-full px-0 py-2 bg-transparent border-b-2 focus:outline-none placeholder-medyolight"
             />
-            </div>
+        </div>
 
-            <div>
-            <p class="">Email</p>
+        <div>
+            <p>Email</p>
             <input
-                type="email"
-                required
-                placeholder="your.email@example.com"
-                class="w-full px-0 py-2 bg-transparent border-b-2 
-                    focus:outline-none
-                    placeholder-medyolight"
+            type="email"
+            required
+            placeholder="your.email@example.com"
+            bind:value={email}
+            class="w-full px-0 py-2 bg-transparent border-b-2 focus:outline-none placeholder-medyolight"
             />
-            </div>
-            <div>
-            <p class="">Message</p>
+        </div>
+
+        <div>
+            <p>Message</p>
             <textarea
-                required
-                rows="3"
-                placeholder="Say hello..."
-                class="w-full px-0 py-2 bg-transparent border-b-2 
-                    focus:outline-none
-                    resize-none placeholder-medyolight"
+            required
+            rows="3"
+            placeholder="Say hello..."
+            bind:value={message}
+            class="w-full px-0 py-2 bg-transparent border-b-2 focus:outline-none resize-none placeholder-medyolight"
             ></textarea>
-            </div>
+        </div>
 
-            <button
+        <button
             type="submit"
-            class="px-8 py-4 bg-dark rounded-lg text-light cursor-pointer hover:bg-light border-1  hover:text-dark duration-400 ease-out"
-            >
+            class="px-8 py-4 bg-dark rounded-lg text-light cursor-pointer hover:bg-light border-1 hover:text-dark duration-400 ease-out"
+        >
             Send message
-            </button>
+        </button>
         </form>
+
+<p class="mt-2 text-sm text-green-500">{status}</p>
 
         <div class="flex flex-row items-center gap-4 mt-16">
             <a

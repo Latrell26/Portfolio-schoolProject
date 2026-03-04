@@ -46,6 +46,24 @@ html{
 
 }
 
+.grid-background {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  grid-auto-rows: 80px; 
+  position: fixed; 
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1; 
+}
+
+.grid-background div {
+  border: 1px solid #4444440f; 
+  opacity: 1;
+  background-color: transparent;
+}
+
 h1 {
   font-size: clamp(3.5rem, 7vw, 8rem);
   font-weight: 700; 
